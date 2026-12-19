@@ -1,0 +1,103 @@
+.contact-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 26px;
+}
+
+.contact-card {
+  display: flex;
+  flex-direction: column;
+  padding: 30px 26px;
+  border-radius: var(--radius-lg);
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-sm);
+  transition:
+    transform var(--transition-base),
+    box-shadow var(--transition-base),
+    border-color var(--transition-base),
+    background-color var(--transition-base);
+}
+
+.contact-card:hover {
+  transform: translateY(-4px);
+  background-color: var(--bg-card-elevated);
+  border-color: var(--border-glow);
+  box-shadow: var(--shadow-md);
+}
+
+.contact-card__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 50px;
+  height: 50px;
+  border-radius: var(--radius-md);
+  background: var(--royal-soft);
+  color: var(--gold-400);
+  margin-bottom: 18px;
+}
+
+.contact-card__title {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--white);
+  margin-bottom: 6px;
+}
+
+.contact-card__subtitle {
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  margin-bottom: 16px;
+}
+
+.contact-card__phones {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 22px;
+}
+
+.contact-card__phones .contact-card__value {
+  margin-bottom: 0;
+}
+
+.contact-card__value,
+.contact-card__address {
+  font-style: normal;
+  font-family: var(--font-heading);
+  font-size: 1.04rem;
+  font-weight: 600;
+  color: var(--silver-200);
+  line-height: 1.55;
+  margin-bottom: 22px;
+  word-break: break-word;
+}
+
+.contact-card__value:hover {
+  color: var(--gold-400);
+}
+
+.contact-card__action {
+  margin-top: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-heading);
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--royal-400);
+  transition: gap var(--transition-fast), color var(--transition-fast);
+}
+
+.contact-card__action:hover {
+  color: var(--gold-400);
+  gap: 11px;
+}
+
+@media (max-width: 992px) {
+  .contact-cards-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+}

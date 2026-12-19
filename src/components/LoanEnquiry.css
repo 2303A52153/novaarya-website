@@ -1,0 +1,315 @@
+.enquiry-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+  align-items: start;
+  gap: 52px;
+}
+
+.enquiry-info__lead {
+  margin-bottom: 30px;
+}
+
+.enquiry-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  margin-bottom: 28px;
+}
+
+.enquiry-step {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 18px;
+  border-radius: var(--radius-md);
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-sm);
+}
+
+.enquiry-step__num {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: var(--radius-sm);
+  background: var(--royal-soft);
+  color: var(--gold-400);
+  font-family: var(--font-heading);
+  font-size: 0.9rem;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.enquiry-step__title {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--white);
+  margin-bottom: 4px;
+}
+
+.enquiry-step__text {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  line-height: 1.55;
+}
+
+.enquiry-direct-box {
+  padding: 20px 22px;
+  border-radius: var(--radius-md);
+  background-color: var(--bg-card);
+  color: var(--white);
+  border: 1px solid var(--border-subtle);
+  border-left: 4px solid var(--gold-400);
+}
+
+.enquiry-direct-box__heading {
+  display: block;
+  font-family: var(--font-heading);
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--gold-200);
+  margin-bottom: 12px;
+}
+
+.enquiry-direct-box__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px 24px;
+}
+
+.enquiry-direct-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--silver-200);
+  font-size: 0.94rem;
+  font-weight: 500;
+  transition: color var(--transition-fast);
+}
+
+.enquiry-direct-link svg {
+  color: var(--gold-400);
+}
+
+.enquiry-direct-link:hover {
+  color: var(--gold-400);
+}
+
+/* Enquiry Form Card */
+.enquiry-card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-top: 4px solid var(--gold-400);
+  border-radius: var(--radius-lg);
+  padding: 34px;
+  box-shadow: var(--shadow-md);
+}
+
+.enquiry-form__header {
+  margin-bottom: 24px;
+}
+
+.enquiry-form__header h3 {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--white);
+  margin-bottom: 6px;
+}
+
+.enquiry-form__header p {
+  font-size: 0.93rem;
+  color: var(--text-muted);
+}
+
+.enquiry-form__error-banner {
+  padding: 12px 14px;
+  border-radius: var(--radius-sm);
+  background-color: var(--error-bg);
+  border: 1px solid var(--error-border);
+  color: var(--error-text);
+  font-size: 0.88rem;
+  margin-bottom: 18px;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  margin-bottom: 18px;
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.form-field--full {
+  grid-column: 1 / -1;
+}
+
+.form-field label {
+  font-family: var(--font-heading);
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--silver-200);
+}
+
+.required-mark {
+  color: var(--error-text);
+}
+
+.form-field input,
+.form-field select,
+.form-field textarea {
+  width: 100%;
+  padding: 11px 14px;
+  border: 1.5px solid var(--border-medium);
+  border-radius: var(--radius-sm);
+  background-color: var(--bg-base);
+  color: var(--white);
+  font-size: 0.94rem;
+  transition:
+    border-color var(--transition-fast),
+    background-color var(--transition-fast),
+    box-shadow var(--transition-fast);
+}
+
+.form-field select optgroup,
+.form-field select option {
+  background-color: var(--bg-surface);
+  color: var(--white);
+}
+
+.form-field input::placeholder,
+.form-field textarea::placeholder {
+  color: var(--text-muted);
+}
+
+.form-field input:focus,
+.form-field select:focus,
+.form-field textarea:focus {
+  outline: none;
+  border-color: var(--royal-400);
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.22);
+}
+
+.form-field .input--error {
+  border-color: var(--error-border);
+  background-color: var(--error-bg);
+}
+
+.field-error {
+  font-size: 0.8rem;
+  color: var(--error-text);
+  font-weight: 500;
+}
+
+.enquiry-form__disclaimer {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  margin-bottom: 20px;
+  line-height: 1.55;
+}
+
+.enquiry-form__submit {
+  width: 100%;
+  padding: 14px 24px;
+  font-size: 0.98rem;
+}
+
+/* Success State */
+.enquiry-success {
+  text-align: center;
+  padding: 14px 8px;
+}
+
+.enquiry-success__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background-color: var(--success-bg);
+  color: var(--success-text);
+  border: 1px solid var(--success-border);
+  margin-bottom: 18px;
+}
+
+.enquiry-success__title {
+  font-size: 1.45rem;
+  color: var(--white);
+  margin-bottom: 10px;
+}
+
+.enquiry-success__text {
+  font-size: 0.96rem;
+  color: var(--text-body);
+  margin-bottom: 22px;
+}
+
+.enquiry-success__summary {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  padding: 16px;
+  border-radius: var(--radius-md);
+  background-color: var(--bg-base);
+  border: 1px solid var(--border-subtle);
+  text-align: left;
+  margin-bottom: 18px;
+}
+
+.enquiry-success__summary span {
+  display: block;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 4px;
+}
+
+.enquiry-success__summary strong {
+  font-family: var(--font-heading);
+  font-size: 0.9rem;
+  color: var(--white);
+}
+
+.enquiry-success__note {
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  margin-bottom: 22px;
+}
+
+.enquiry-success__note a {
+  color: var(--gold-400);
+  font-weight: 600;
+}
+
+.enquiry-success__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+
+@media (max-width: 992px) {
+  .enquiry-layout {
+    grid-template-columns: 1fr;
+    gap: 38px;
+  }
+}
+
+@media (max-width: 640px) {
+  .enquiry-card {
+    padding: 24px 18px;
+  }
+
+  .form-grid,
+  .enquiry-success__summary {
+    grid-template-columns: 1fr;
+  }
+}

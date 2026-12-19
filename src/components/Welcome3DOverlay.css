@@ -1,0 +1,234 @@
+.welcome-3d {
+  --rx: 0;
+  --ry: 0;
+  position: fixed;
+  inset: 0;
+  z-index: 9990;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: radial-gradient(circle at 50% 42%, #132042 0%, #0a101e 55%, #050811 100%);
+  perspective: 1200px;
+  overflow: hidden;
+  transition: opacity 560ms cubic-bezier(0.22, 1, 0.36, 1), transform 560ms ease;
+}
+
+.welcome-3d--exiting {
+  opacity: 0;
+  transform: scale(1.06);
+  pointer-events: none;
+}
+
+.welcome-3d__backdrop {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.welcome-3d__grid {
+  position: absolute;
+  inset: -40%;
+  background-image:
+    linear-gradient(rgba(96, 165, 250, 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(96, 165, 250, 0.08) 1px, transparent 1px);
+  background-size: 56px 56px;
+  transform: rotateX(62deg) translateY(120px);
+  mask-image: radial-gradient(circle at center, rgba(0, 0, 0, 0.75), transparent 68%);
+}
+
+.welcome-3d__glow {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: min(760px, 95vw);
+  height: min(760px, 95vw);
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(59, 130, 246, 0.22) 0%,
+    rgba(184, 197, 214, 0.12) 42%,
+    transparent 70%
+  );
+  filter: blur(42px);
+}
+
+.welcome-3d__scene {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform-style: preserve-3d;
+  transform: rotateY(calc(var(--rx) * 10deg)) rotateX(calc(var(--ry) * -10deg));
+  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.welcome-3d__ring {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  transform-style: preserve-3d;
+}
+
+.welcome-3d__ring--outer {
+  width: min(560px, 86vw);
+  height: min(560px, 86vw);
+  border: 1px solid rgba(96, 165, 250, 0.28);
+  box-shadow: 0 0 36px rgba(59, 130, 246, 0.15);
+  animation: orbitRingOuter 8s linear infinite;
+}
+
+.welcome-3d__ring--inner {
+  width: min(440px, 72vw);
+  height: min(440px, 72vw);
+  border: 1px dashed rgba(184, 197, 214, 0.38);
+  animation: orbitRingInner 6s linear infinite reverse;
+}
+
+@keyframes orbitRingOuter {
+  0% {
+    transform: rotateX(68deg) rotateY(-12deg) rotateZ(0deg);
+  }
+  100% {
+    transform: rotateX(68deg) rotateY(-12deg) rotateZ(360deg);
+  }
+}
+
+@keyframes orbitRingInner {
+  0% {
+    transform: rotateX(62deg) rotateY(16deg) rotateZ(0deg);
+  }
+  100% {
+    transform: rotateX(62deg) rotateY(16deg) rotateZ(360deg);
+  }
+}
+
+.welcome-3d__card {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  max-width: 760px;
+  padding: 42px 36px 36px;
+  border-radius: var(--radius-xl);
+  background: rgba(10, 16, 30, 0.72);
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  backdrop-filter: blur(16px);
+  box-shadow:
+    0 32px 80px rgba(2, 6, 18, 0.8),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  transform-style: preserve-3d;
+  animation: welcome3dEnter 850ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes welcome3dEnter {
+  from {
+    opacity: 0;
+    transform: translateZ(-160px) rotateX(18deg) scale(0.88);
+  }
+  to {
+    opacity: 1;
+    transform: translateZ(0) rotateX(0deg) scale(1);
+  }
+}
+
+.welcome-3d__logo-wrap {
+  width: 138px;
+  height: 86px;
+  overflow: hidden;
+  margin-bottom: 14px;
+  transform: translateZ(34px);
+}
+
+.welcome-3d__logo {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transform: scale(1.42) translateY(-4.5%);
+  mix-blend-mode: lighten;
+}
+
+.welcome-3d__kicker {
+  font-family: var(--font-heading);
+  font-size: 0.88rem;
+  font-weight: 700;
+  letter-spacing: 0.32em;
+  color: var(--gold-400);
+  margin-bottom: 12px;
+  transform: translateZ(42px);
+}
+
+.welcome-3d__title {
+  font-family: 'Cinzel', Georgia, serif;
+  font-size: clamp(1.75rem, 4.4vw, 3.25rem);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: 0.08em;
+  color: #f8fafc;
+  margin-bottom: 24px;
+  transform: translateZ(65px);
+  /* Multi-layer 3D extruded bevel shadow */
+  text-shadow:
+    0 1px 0 #cbd5e1,
+    0 2px 0 #94a3b8,
+    0 3px 0 #64748b,
+    0 4px 0 #334155,
+    0 5px 0 #1e293b,
+    0 12px 26px rgba(2, 6, 18, 0.85),
+    0 0 32px rgba(59, 130, 246, 0.35);
+}
+
+.welcome-3d__title span {
+  display: block;
+  margin-top: 8px;
+  font-size: clamp(1rem, 2.2vw, 1.48rem);
+  letter-spacing: 0.24em;
+  color: #b8c5d6;
+  text-shadow:
+    0 1px 0 #7f8fa3,
+    0 2px 0 #334155,
+    0 8px 20px rgba(2, 6, 18, 0.8);
+}
+
+.welcome-3d__progress {
+  width: min(260px, 70%);
+  height: 3px;
+  border-radius: 999px;
+  background-color: rgba(148, 163, 184, 0.2);
+  overflow: hidden;
+  margin-bottom: 22px;
+  transform: translateZ(32px);
+}
+
+.welcome-3d__progress-bar {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, var(--royal-400), var(--gold-400));
+  transform-origin: left;
+  animation: progressFill 2.6s linear forwards;
+}
+
+@keyframes progressFill {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.welcome-3d__skip {
+  transform: translateZ(48px);
+  padding: 12px 24px;
+  font-size: 0.9rem;
+}
+
+@media (max-width: 640px) {
+  .welcome-3d__card {
+    padding: 30px 20px 26px;
+  }
+}
