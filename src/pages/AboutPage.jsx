@@ -1,9 +1,7 @@
 import { Link } from 'react-router-dom';
 import { ArrowRightIcon, CheckCircleIcon, ShieldCheckIcon } from '../components/Icons';
-import PageHero from '../components/PageHero';
 import RegionalCoverage from '../components/RegionalCoverage';
-import { DIRECTORS, WHY_CHOOSE_PILLARS } from '../data/siteData';
-import { handleCardPointerMove } from '../utils/cardSpotlight';
+import { WHY_CHOOSE_PILLARS } from '../data/siteData';
 import './AboutPage.css';
 
 const ABOUT_HIGHLIGHTS = [
@@ -25,20 +23,13 @@ const ABOUT_HIGHLIGHTS = [
   {
     value: 'Pan India',
     label: 'Service Coverage',
-    detail: 'Headquartered in Manikonda, Hyderabad',
+    detail: 'Head Office is in Hyderabad, Telangana',
   },
 ];
 
 export default function AboutPage() {
   return (
     <>
-      <PageHero
-        eyebrow="About Us"
-        title="Simple, Honest Loan Guidance"
-        subtitle="Helping individuals and businesses across Pan India with clear, friendly support."
-        breadcrumb="About Us"
-      />
-
       {/* Who We Are */}
       <section className="section">
         <div className="container about-intro-grid">
@@ -63,10 +54,10 @@ export default function AboutPage() {
 
           <div className="about-intro-content">
             <span className="section-eyebrow">Who We Are</span>
-            <h2 className="section-title">Loans Made Easy to Understand</h2>
+            <h1 className="section-title">Loans Made Easy to Understand</h1>
             <p className="section-subtitle about-intro-lead">
               We listen to your goals and guide you step by step in plain, simple words — with
-              support across India from our Hyderabad office.
+              support across India from our Head Office in Hyderabad, Telangana.
             </p>
 
             <div className="about-intro-actions">
@@ -88,7 +79,6 @@ export default function AboutPage() {
             <article
               key={item.label}
               className="about-stat-card spotlight-card"
-              onPointerMove={handleCardPointerMove}
             >
               <strong className="about-stat-card__value">{item.value}</strong>
               <span className="about-stat-card__label">{item.label}</span>
@@ -98,37 +88,8 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* Our Managing Directors (Text Only — No Directors' Photos) */}
-      <section className="section section--alt">
-        <div className="container">
-          <div className="section-header section-header--center">
-            <span className="section-eyebrow">Leadership</span>
-            <h2 className="section-title">Our Managing Directors</h2>
-            <p className="section-subtitle">
-              Dedicated to clear advice and friendly service for every customer.
-            </p>
-          </div>
-
-          <div className="directors-grid">
-            {DIRECTORS.map((director) => (
-              <article
-                key={director.name}
-                className="director-card spotlight-card"
-                onPointerMove={handleCardPointerMove}
-              >
-                <div className="director-card__body">
-                  <span className="director-card__role">{director.role}</span>
-                  <h3 className="director-card__name">{director.name}</h3>
-                  <p className="director-card__bio">{director.bio}</p>
-                </div>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
-
       {/* Why Choose Novaarya */}
-      <section className="section">
+      <section className="section section--alt">
         <div className="container">
           <div className="section-header section-header--center">
             <span className="section-eyebrow">Why Choose Us</span>
@@ -140,7 +101,6 @@ export default function AboutPage() {
               <article
                 key={pillar.id}
                 className="about-pillar-card spotlight-card"
-                onPointerMove={handleCardPointerMove}
               >
                 <div className="about-pillar-card__icon">
                   <CheckCircleIcon size={20} />

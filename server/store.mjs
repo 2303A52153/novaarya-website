@@ -3,86 +3,15 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { hashPassword } from './auth.mjs';
+import { ALLOWED_STATUSES, DIRECTORS_TEXT_ONLY, JOB_OPENINGS } from './shared.mjs';
+
+export { ALLOWED_STATUSES, DIRECTORS_TEXT_ONLY, JOB_OPENINGS };
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const DATA_DIR = path.join(__dirname, 'data');
 const UPLOAD_DIR = path.join(__dirname, 'uploads', 'resumes');
 const DB_FILE = path.join(DATA_DIR, 'db.json');
 const EMPLOYEES_FILE = path.join(DATA_DIR, 'employees.json');
-
-export const ALLOWED_STATUSES = ['Pending', 'Approved', 'Rejected'];
-
-export const JOB_OPENINGS = [
-  {
-    id: 'loan-relationship-executive',
-    title: 'Loan Relationship Executive',
-    department: 'Retail & Business Lending',
-    location: 'Hyderabad (Manikonda) & Field',
-    employmentType: 'Full-Time',
-    experience: '1–3 Years',
-    description:
-      'Guide individuals and small business owners through loan options, explain required paperwork clearly, and follow up through completion.',
-    skills: [
-      'Clear verbal communication in English, Telugu, or Hindi',
-      'Basic knowledge of personal, home, LAP, or business loans',
-      'Customer-friendly approach and follow-up discipline',
-      'Accurate document verification skills',
-    ],
-  },
-  {
-    id: 'business-loan-specialist',
-    title: 'Business & MSME Loan Specialist',
-    department: 'Business & Corporate Finance',
-    location: 'Hyderabad / Pan-India Desk',
-    employmentType: 'Full-Time',
-    experience: '2–5 Years',
-    description:
-      'Assist MSME owners, traders, and enterprises with working capital, machinery, and property-backed loan enquiries.',
-    skills: [
-      'Understanding of MSME, SME, and LAP documentation',
-      'Ability to read basic financial statements and GST returns',
-      'Relationship management with clients and lending partners',
-      'Structured problem-solving mindset',
-    ],
-  },
-  {
-    id: 'operations-documentation-coordinator',
-    title: 'Loan Operations & Documentation Coordinator',
-    department: 'Operations & Credit Support',
-    location: 'Manikonda, Hyderabad',
-    employmentType: 'Full-Time',
-    experience: '1–3 Years',
-    description:
-      'Review submitted loan enquiry files, maintain accurate application records, and coordinate updates with advisors and clients.',
-    skills: [
-      'Attention to detail in KYC and financial document checklists',
-      'Proficiency with spreadsheets and tracking tools',
-      'Organized workflow and timely status updates',
-      'Strong written and phone coordination skills',
-    ],
-  },
-  {
-    id: 'customer-support-tele-advisor',
-    title: 'Customer Support & Tele-Advisory Executive',
-    department: 'Client Advisory Desk',
-    location: 'Manikonda, Hyderabad',
-    employmentType: 'Full-Time',
-    experience: '0–2 Years',
-    description:
-      'Connect warmly with incoming website and phone loan enquiries, capture initial requirements accurately, and schedule advisor callbacks.',
-    skills: [
-      'Polite and clear phone etiquette',
-      'Fluency in Telugu, English, and Hindi preferred',
-      'Comfort with CRM / application tracking systems',
-      'Eagerness to learn loan categories',
-    ],
-  },
-];
-
-export const DIRECTORS_TEXT_ONLY = [
-  { name: 'Gupteswara Prasad', designation: 'Managing Director' },
-  { name: 'Rajeshwara Rao', designation: 'Managing Director' },
-];
 
 function ensureStorageReady() {
   fs.mkdirSync(DATA_DIR, { recursive: true });
@@ -96,30 +25,79 @@ function ensureStorageReady() {
     fs.writeFileSync(DB_FILE, JSON.stringify(emptyDb, null, 2), 'utf8');
   }
 
+  const defaultAdminPass = process.env.SEED_ADMIN_PASSWORD || 'Novaarya@2026';
+  const defaultAdvisorPass = process.env.SEED_ADVISOR_PASSWORD || 'NovaaryaAdvisor@2026';
+  const defaultPartnerPass = process.env.SEED_PARTNER_PASSWORD || 'NovaaryaPartner@2026';
+  const defaultPortalAdminPass = process.env.SEED_ADMIN_PORTAL_PASSWORD || 'NovaaryaAdmin@2026';
+
+  const defaultAccounts = [
+    {
+      id: 'emp-1',
+      employeeId: 'EMP001',
+      email: 'enquiry@novaaryacapital.com',
+      name: 'Operations Admin',
+      role: 'Loan Operations Manager',
+      loginTypes: ['employee', 'admin'],
+      passwordHash: hashPassword(defaultAdminPass),
+      active: true,
+    },
+    {
+      id: 'emp-2',
+      employeeId: 'EMP002',
+      email: '',
+      name: 'Senior Credit Advisor',
+      role: 'Senior Loan Advisor',
+      loginTypes: ['employee'],
+      passwordHash: hashPassword(defaultAdvisorPass),
+      active: true,
+    },
+    {
+      id: 'prt-1',
+      employeeId: 'PRT001',
+      email: '',
+      name: 'Authorized Channel Partner',
+      role: 'Channel Partner',
+      loginTypes: ['partner'],
+      passwordHash: hashPassword(defaultPartnerPass),
+      active: true,
+    },
+    {
+      id: 'adm-1',
+      employeeId: 'ADM001',
+      email: '',
+      name: 'Portal Administrator',
+      role: 'System Administrator',
+      loginTypes: ['admin'],
+      passwordHash: hashPassword(defaultPortalAdminPass),
+      active: true,
+    },
+  ];
+
   if (!fs.existsSync(EMPLOYEES_FILE)) {
-    const defaultAdminPass = process.env.SEED_ADMIN_PASSWORD || 'Novaarya@2026';
-    const defaultAdvisorPass = process.env.SEED_ADVISOR_PASSWORD || 'NovaaryaAdvisor@2026';
-    const initialEmployees = [
-      {
-        id: 'emp-1',
-        employeeId: 'EMP001',
-        email: 'enquiry@novaaryacapital.com',
-        name: 'Operations Admin',
-        role: 'Loan Operations Manager',
-        passwordHash: hashPassword(defaultAdminPass),
-        active: true,
-      },
-      {
-        id: 'emp-2',
-        employeeId: 'EMP002',
-        email: '',
-        name: 'Senior Credit Advisor',
-        role: 'Senior Loan Advisor',
-        passwordHash: hashPassword(defaultAdvisorPass),
-        active: true,
-      },
-    ];
-    fs.writeFileSync(EMPLOYEES_FILE, JSON.stringify(initialEmployees, null, 2), 'utf8');
+    fs.writeFileSync(EMPLOYEES_FILE, JSON.stringify(defaultAccounts, null, 2), 'utf8');
+  } else {
+    try {
+      const existing = JSON.parse(fs.readFileSync(EMPLOYEES_FILE, 'utf8'));
+      if (Array.isArray(existing)) {
+        let changed = false;
+        const byEmpId = new Map(existing.map((item) => [item.employeeId, item]));
+        for (const def of defaultAccounts) {
+          const found = byEmpId.get(def.employeeId);
+          if (!found) {
+            existing.push(def);
+            changed = true;
+          } else if (!Array.isArray(found.loginTypes) || found.loginTypes.length === 0) {
+            found.loginTypes = def.loginTypes;
+            changed = true;
+          }
+        }
+        if (changed) {
+          fs.writeFileSync(EMPLOYEES_FILE, JSON.stringify(existing, null, 2), 'utf8');
+        }
+      }
+    } catch {
+      // Preserve existing file if unreadable
+    }
   }
 }
 

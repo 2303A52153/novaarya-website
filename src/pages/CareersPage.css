@@ -77,7 +77,7 @@
 .job-card__title {
   font-size: 1.28rem;
   font-weight: 700;
-  color: var(--white);
+  color: var(--text-heading);
   margin-bottom: 8px;
 }
 
@@ -165,7 +165,7 @@
 
 .careers-form__title {
   font-size: 1.6rem;
-  color: var(--white);
+  color: var(--text-heading);
   margin-bottom: 6px;
 }
 
@@ -224,7 +224,7 @@
 
 .careers-success__title {
   font-size: 1.55rem;
-  color: var(--white);
+  color: var(--text-heading);
   margin-bottom: 10px;
 }
 
@@ -257,7 +257,7 @@
 
 .careers-success__meta strong {
   font-size: 0.9rem;
-  color: var(--white);
+  color: var(--text-heading);
   word-break: break-word;
 }
 

@@ -45,7 +45,7 @@
 .enquiry-step__title {
   font-size: 1rem;
   font-weight: 700;
-  color: var(--white);
+  color: var(--text-heading);
   margin-bottom: 4px;
 }
 
@@ -59,9 +59,10 @@
   padding: 20px 22px;
   border-radius: var(--radius-md);
   background-color: var(--bg-card);
-  color: var(--white);
+  color: var(--text-heading);
   border: 1px solid var(--border-subtle);
   border-left: 4px solid var(--gold-400);
+  box-shadow: var(--shadow-sm);
 }
 
 .enquiry-direct-box__heading {
@@ -114,7 +115,7 @@
 .enquiry-form__header h3 {
   font-size: 1.4rem;
   font-weight: 700;
-  color: var(--white);
+  color: var(--text-heading);
   margin-bottom: 6px;
 }
 
@@ -168,8 +169,8 @@
   padding: 11px 14px;
   border: 1.5px solid var(--border-medium);
   border-radius: var(--radius-sm);
-  background-color: var(--bg-base);
-  color: var(--white);
+  background-color: var(--bg-surface);
+  color: var(--text-heading);
   font-size: 0.94rem;
   transition:
     border-color var(--transition-fast),
@@ -179,8 +180,8 @@
 
 .form-field select optgroup,
 .form-field select option {
-  background-color: var(--bg-surface);
-  color: var(--white);
+  background-color: #ffffff;
+  color: var(--text-heading);
 }
 
 .form-field input::placeholder,
@@ -241,7 +242,7 @@
 
 .enquiry-success__title {
   font-size: 1.45rem;
-  color: var(--white);
+  color: var(--text-heading);
   margin-bottom: 10px;
 }
 
@@ -275,7 +276,7 @@
 .enquiry-success__summary strong {
   font-family: var(--font-heading);
   font-size: 0.9rem;
-  color: var(--white);
+  color: var(--text-heading);
 }
 
 .enquiry-success__note {

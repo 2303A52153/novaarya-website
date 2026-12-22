@@ -1,53 +1,22 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { CAROUSEL_LOANS } from '../data/siteData';
 import {
   ArrowRightIcon,
   CheckCircleIcon,
-  ChevronLeftIcon,
-  ChevronRightIcon,
   ServiceCategoryIcon,
 } from './Icons';
 import './LoanCarousel.css';
 
 export default function LoanCarousel() {
   const [activeIndex, setActiveIndex] = useState(0);
-  const [isPaused, setIsPaused] = useState(false);
-  const stageRef = useRef(null);
 
   useEffect(() => {
-    if (isPaused) return undefined;
     const timer = window.setInterval(() => {
       setActiveIndex((prev) => (prev + 1) % CAROUSEL_LOANS.length);
-    }, 5200);
+    }, 4000);
     return () => window.clearInterval(timer);
-  }, [isPaused]);
-
-  const handlePrev = () => {
-    setActiveIndex((prev) => (prev - 1 + CAROUSEL_LOANS.length) % CAROUSEL_LOANS.length);
-  };
-
-  const handleNext = () => {
-    setActiveIndex((prev) => (prev + 1) % CAROUSEL_LOANS.length);
-  };
-
-  const handleMouseMove = (event) => {
-    const el = stageRef.current;
-    if (!el) return;
-    const rect = el.getBoundingClientRect();
-    const x = ((event.clientX - rect.left) / rect.width - 0.5) * 2;
-    const y = ((event.clientY - rect.top) / rect.height - 0.5) * 2;
-    el.style.setProperty('--cx', x.toFixed(3));
-    el.style.setProperty('--cy', y.toFixed(3));
-  };
-
-  const handleMouseLeave = () => {
-    setIsPaused(false);
-    const el = stageRef.current;
-    if (!el) return;
-    el.style.setProperty('--cx', '0');
-    el.style.setProperty('--cy', '0');
-  };
+  }, [activeIndex]);
 
   const activeLoan = CAROUSEL_LOANS[activeIndex];
 
@@ -65,13 +34,7 @@ export default function LoanCarousel() {
           </Link>
         </div>
 
-        <div
-          ref={stageRef}
-          className="wallpaper-carousel"
-          onMouseEnter={() => setIsPaused(true)}
-          onMouseMove={handleMouseMove}
-          onMouseLeave={handleMouseLeave}
-        >
+        <div className="wallpaper-carousel">
           {/* Wallpaper Backgrounds */}
           <div className="wallpaper-carousel__media" aria-hidden="true">
             {CAROUSEL_LOANS.map((loan, index) => (
@@ -123,44 +86,26 @@ export default function LoanCarousel() {
             </div>
           </div>
 
-          {/* Prev / Next Controls */}
-          <div className="wallpaper-carousel__controls">
-            <button
-              type="button"
-              className="carousel-arrow-btn"
-              onClick={handlePrev}
-              aria-label="Previous loan slide"
-            >
-              <ChevronLeftIcon size={20} />
-            </button>
-            <button
-              type="button"
-              className="carousel-arrow-btn"
-              onClick={handleNext}
-              aria-label="Next loan slide"
-            >
-              <ChevronRightIcon size={20} />
-            </button>
+          {/* Bottom Pagination Dots */}
+          <div
+            className="wallpaper-carousel__dots"
+            role="tablist"
+            aria-label="Featured loan slides"
+          >
+            {CAROUSEL_LOANS.map((loan, index) => (
+              <button
+                key={loan.id}
+                type="button"
+                role="tab"
+                aria-selected={index === activeIndex}
+                aria-label={`Show ${loan.title}`}
+                className={`carousel-dot ${
+                  index === activeIndex ? 'carousel-dot--active' : ''
+                }`}
+                onClick={() => setActiveIndex(index)}
+              />
+            ))}
           </div>
-        </div>
-
-        {/* Slide Selector Strip */}
-        <div className="carousel-tabs" role="tablist" aria-label="Select loan slide">
-          {CAROUSEL_LOANS.map((loan, index) => (
-            <button
-              key={loan.id}
-              type="button"
-              role="tab"
-              aria-selected={index === activeIndex}
-              className={`carousel-tab-pill ${
-                index === activeIndex ? 'carousel-tab-pill--active' : ''
-              }`}
-              onClick={() => setActiveIndex(index)}
-            >
-              <ServiceCategoryIcon id={loan.categoryId} size={16} />
-              <span>{loan.badge}</span>
-            </button>
-          ))}
         </div>
       </div>
     </section>

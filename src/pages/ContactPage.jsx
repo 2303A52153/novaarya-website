@@ -11,7 +11,7 @@ export default function ContactPage() {
       <PageHero
         eyebrow="Contact Us"
         title="Get in Touch"
-        subtitle="Call, email, or visit our Hyderabad office."
+        subtitle="Call, WhatsApp, email, or visit our Hyderabad office."
         breadcrumb="Contact Us"
       />
 

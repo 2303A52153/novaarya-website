@@ -7,11 +7,11 @@ import {
 } from '../components/Icons';
 import PageHero from '../components/PageHero';
 import { JOB_OPENINGS } from '../data/siteData';
-import { handleCardPointerMove } from '../utils/cardSpotlight';
+import { parseJsonResponse } from '../utils/api';
 import './CareersPage.css';
 
 const ALLOWED_RESUME_EXTENSIONS = ['.pdf', '.doc', '.docx'];
-const MAX_RESUME_BYTES = 5 * 1024 * 1024;
+const MAX_RESUME_BYTES = 3 * 1024 * 1024;
 
 function readFileAsBase64(file) {
   return new Promise((resolve, reject) => {
@@ -83,7 +83,7 @@ export default function CareersPage() {
     if (file.size > MAX_RESUME_BYTES) {
       setErrors((prev) => ({
         ...prev,
-        resume: 'Resume file must be 5 MB or smaller.',
+        resume: 'Resume file must be 3 MB or smaller.',
       }));
       setResumeFile(null);
       return;
@@ -138,7 +138,7 @@ export default function CareersPage() {
         }),
       });
 
-      const payload = await response.json();
+      const payload = await parseJsonResponse(response, 'Unable to submit your application.');
       if (!response.ok) {
         throw new Error(payload.error || 'Unable to submit your application.');
       }
@@ -186,11 +186,7 @@ export default function CareersPage() {
 
           <div className="jobs-grid">
             {jobs.map((job) => (
-              <article
-                key={job.id}
-                className="job-card spotlight-card"
-                onPointerMove={handleCardPointerMove}
-              >
+              <article key={job.id} className="job-card spotlight-card">
                 <div className="job-card__top">
                   <div className="job-card__icon">
                     <BriefcaseIcon size={20} />
@@ -368,7 +364,7 @@ export default function CareersPage() {
 
                   <div className="form-field form-field--full">
                     <label htmlFor="career-resume">
-                      Resume Upload (PDF, DOC, DOCX · Max 5 MB){' '}
+                      Resume Upload (PDF, DOC, DOCX · Max 3 MB){' '}
                       <span className="required-mark">*</span>
                     </label>
                     <div className={`resume-upload-box ${errors.resume ? 'input--error' : ''}`}>

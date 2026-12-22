@@ -1,7 +1,7 @@
 .contact-cards-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 26px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 22px;
 }
 
 .contact-card {
@@ -38,10 +38,15 @@
   margin-bottom: 18px;
 }
 
+.contact-card__icon--whatsapp {
+  background: rgba(22, 163, 74, 0.12);
+  color: #15803d;
+}
+
 .contact-card__title {
   font-size: 1.2rem;
   font-weight: 700;
-  color: var(--white);
+  color: var(--text-heading);
   margin-bottom: 6px;
 }
 
@@ -95,9 +100,24 @@
   gap: 11px;
 }
 
-@media (max-width: 992px) {
+.contact-card__action--whatsapp {
+  color: #15803d;
+}
+
+.contact-card__action--whatsapp:hover {
+  color: #166534;
+}
+
+@media (max-width: 1120px) {
+  .contact-cards-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+  }
+}
+
+@media (max-width: 640px) {
   .contact-cards-grid {
     grid-template-columns: 1fr;
-    gap: 20px;
+    gap: 18px;
   }
 }

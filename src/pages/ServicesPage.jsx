@@ -8,7 +8,6 @@ import {
 } from '../components/Icons';
 import PageHero from '../components/PageHero';
 import { LOAN_CATALOGUE_DISCLAIMER, LOAN_CATEGORIES } from '../data/siteData';
-import { handleCardPointerMove } from '../utils/cardSpotlight';
 import './ServicesPage.css';
 
 export default function ServicesPage() {
@@ -149,7 +148,6 @@ export default function ServicesPage() {
                       <article
                         key={`${category.id}-${loan.name}`}
                         className="dark-loan-card spotlight-card"
-                        onPointerMove={handleCardPointerMove}
                       >
                         <div
                           className="dark-loan-card__icon"

@@ -1,17 +1,29 @@
 export const COMPANY_INFO = {
   name: 'Novaarya Capital Private Limited',
   shortName: 'Novaarya Capital',
-  logoPath: '/assets/novaarya-dark-logo.jpg',
-  headerLogoPath: '/assets/header-logo.png',
+  logoPath: '/assets/novaarya-logo-hires.png',
+  headerLogoPath: '/assets/novaarya-logo-hires.png',
   watermarkLogoPath: '/assets/NOVAARYA%20CAPITAL%20LOGO.png',
   phone: '7207770852',
   phoneHref: 'tel:+917207770852',
   secondaryPhone: '9398366456',
   secondaryPhoneHref: 'tel:+919398366456',
   phones: [
-    { number: '7207770852', href: 'tel:+917207770852' },
-    { number: '9398366456', href: 'tel:+919398366456' },
+    {
+      number: '7207770852',
+      href: 'tel:+917207770852',
+      whatsappHref:
+        'https://wa.me/917207770852?text=Hello%20Novaarya%20Capital%2C%20I%20would%20like%20to%20enquire%20about%20a%20loan.',
+    },
+    {
+      number: '9398366456',
+      href: 'tel:+919398366456',
+      whatsappHref:
+        'https://wa.me/919398366456?text=Hello%20Novaarya%20Capital%2C%20I%20would%20like%20to%20enquire%20about%20a%20loan.',
+    },
   ],
+  whatsappHref:
+    'https://wa.me/917207770852?text=Hello%20Novaarya%20Capital%2C%20I%20would%20like%20to%20enquire%20about%20a%20loan.',
   email: 'enquiry@novaaryacapital.com',
   emailHref: 'mailto:enquiry@novaaryacapital.com',
   address:
@@ -34,7 +46,7 @@ export const CAROUSEL_LOANS = [
   {
     id: 'home-property',
     categoryId: 'home-property',
-    badge: 'Home & Property',
+    badge: 'Home Loans',
     title: 'Home & Property Loans',
     summary:
       'Simple guidance to buy your dream home, build on a plot, renovate, or borrow against existing property.',
@@ -42,6 +54,18 @@ export const CAROUSEL_LOANS = [
     image: '/assets/services/home-loan.jpg',
     imageAlt: 'Happy family outside their new home holding house keys',
     highlights: ['Home Purchase & Construction', 'Loan Against Property (LAP)', 'Balance Transfer & Top-up'],
+  },
+  {
+    id: 'education-loans',
+    categoryId: 'education-loans',
+    badge: 'Study & Education',
+    title: 'Education & Study Loans',
+    summary:
+      'Clear support for university degrees, overseas education, professional courses, and skill programs.',
+    serviceName: 'Higher Education Loan',
+    image: '/assets/services/loan-consultancy.jpg',
+    imageAlt: 'Financial advisor guiding students and families with education loan options',
+    highlights: ['Domestic & Overseas Studies', 'Higher Education & Skill Courses', 'Simple Paperwork Guidance'],
   },
   {
     id: 'business-corporate',
@@ -58,50 +82,14 @@ export const CAROUSEL_LOANS = [
   {
     id: 'personal-family',
     categoryId: 'personal-loans',
-    badge: 'Personal & Family',
-    title: 'Personal & Debt Consolidation Loans',
+    badge: 'Personal Loans',
+    title: 'Personal & Family Loans',
     summary:
-      'Clear help for medical bills, weddings, education, emergencies, or combining loans into a single EMI.',
+      'Helpful funding for salaried individuals, family occasions, medical needs, and everyday personal goals.',
     serviceName: 'Personal Loan',
     image: '/assets/services/personal-loan.jpg',
     imageAlt: 'Couple planning personal and family finances on a laptop',
-    highlights: ['Personal, Salary & Medical Loans', 'All Loans to Single EMI', 'Simple Paperwork Support'],
-  },
-  {
-    id: 'lap-specialised',
-    categoryId: 'gold-asset',
-    badge: 'Asset-Backed Finance',
-    title: 'Gold, LAP & Asset-Backed Loans',
-    summary:
-      'Unlock funds using your gold, residential or commercial property, fixed deposits, or investments.',
-    serviceName: 'Loan Against Property (LAP)',
-    image: '/assets/services/lap-loan.jpg',
-    imageAlt: 'Property owner and advisor reviewing property documents',
-    highlights: ['Gold & Silver Loans', 'Loan Against Property (LAP)', 'Loan Against FD & Shares'],
-  },
-  {
-    id: 'vehicle-fleet',
-    categoryId: 'vehicle-loans',
-    badge: 'Auto & Fleet',
-    title: 'Vehicle & Commercial Fleet Loans',
-    summary:
-      'Financing guidance for new cars, pre-owned cars, two-wheelers, electric vehicles, trucks, and buses.',
-    serviceName: 'New Car Loan',
-    image: '/assets/services/new-car-loan.jpg',
-    imageAlt: 'Sleek dark blue sedan parked inside a modern showroom',
-    highlights: ['New & Used Car Loans', 'EV & Two-Wheeler Loans', 'Truck, Bus & Taxi Loans'],
-  },
-  {
-    id: 'single-emi-advisory',
-    categoryId: 'specialised-loans',
-    badge: 'Specialised Solutions',
-    title: 'Single EMI, Balance Transfer & Advisory',
-    summary:
-      'Restructure existing loans, transfer balances smoothly, or get clear consultancy on the best structure.',
-    serviceName: 'All Loans to Single EMI Services',
-    image: '/assets/services/single-emi.jpg',
-    imageAlt: 'Working professional organizing simplified monthly finances at a desk',
-    highlights: ['Loan Balance Transfer', 'Loan Top-up & Restructuring', 'Dedicated Loan Consultancy'],
+    highlights: ['Personal & Salary Loans', 'Medical & Family Occasions', 'Quick & Simple Documentation'],
   },
 ];
 
@@ -111,8 +99,8 @@ export const LOAN_CATEGORIES = [
     title: '1. Personal Loans',
     shortTitle: 'Personal Loans',
     group: 'Personal & Retail',
-    accent: 'rgba(59, 130, 246, 0.2)',
-    iconColor: '#60a5fa',
+    accent: 'rgba(0, 91, 181, 0.12)',
+    iconColor: '#005bb5',
     description:
       'Everyday personal financing for salaried individuals, professionals, family events, and emergencies.',
     loans: [
@@ -137,8 +125,8 @@ export const LOAN_CATEGORIES = [
     title: '2. Home & Property Loans',
     shortTitle: 'Home & Property',
     group: 'Personal & Retail',
-    accent: 'rgba(184, 197, 214, 0.18)',
-    iconColor: '#b8c5d6',
+    accent: 'rgba(217, 119, 6, 0.14)',
+    iconColor: '#d97706',
     description:
       'Complete support for buying, building, renovating, or unlocking value from residential and commercial properties.',
     loans: [
@@ -161,8 +149,8 @@ export const LOAN_CATEGORIES = [
     title: '3. Vehicle Loans',
     shortTitle: 'Vehicle Loans',
     group: 'Personal & Retail',
-    accent: 'rgba(56, 189, 248, 0.2)',
-    iconColor: '#38bdf8',
+    accent: 'rgba(2, 132, 199, 0.12)',
+    iconColor: '#0284c7',
     description:
       'Financing guidance for personal cars, two-wheelers, electric vehicles, and commercial transport fleets.',
     loans: [
@@ -183,8 +171,8 @@ export const LOAN_CATEGORIES = [
     title: '4. Business & Corporate Loans',
     shortTitle: 'Business & Corporate',
     group: 'Business & Corporate',
-    accent: 'rgba(99, 102, 241, 0.22)',
-    iconColor: '#818cf8',
+    accent: 'rgba(8, 32, 62, 0.1)',
+    iconColor: '#08203e',
     description:
       'Comprehensive funding categories for shops, MSMEs, startups, manufacturers, and corporate enterprises.',
     loans: [
@@ -218,8 +206,8 @@ export const LOAN_CATEGORIES = [
     title: '5. Gold & Asset-backed Loans',
     shortTitle: 'Gold & Asset-Backed',
     group: 'Specialised Finance',
-    accent: 'rgba(184, 197, 214, 0.18)',
-    iconColor: '#b8c5d6',
+    accent: 'rgba(217, 119, 6, 0.14)',
+    iconColor: '#d97706',
     description:
       'Unlock funds safely using gold, silver, deposits, investments, insurance policies, or rental income.',
     loans: [
@@ -241,8 +229,8 @@ export const LOAN_CATEGORIES = [
     title: '6. Agriculture Loans',
     shortTitle: 'Agriculture Loans',
     group: 'Specialised Finance',
-    accent: 'rgba(34, 197, 94, 0.2)',
-    iconColor: '#4ade80',
+    accent: 'rgba(22, 163, 74, 0.12)',
+    iconColor: '#15803d',
     description:
       'Support for farmers, agribusinesses, dairy, poultry, fisheries, storage, and farm equipment.',
     loans: [
@@ -266,8 +254,8 @@ export const LOAN_CATEGORIES = [
     title: '7. Education & Student Loans',
     shortTitle: 'Education Loans',
     group: 'Personal & Retail',
-    accent: 'rgba(168, 85, 247, 0.2)',
-    iconColor: '#c084fc',
+    accent: 'rgba(124, 58, 237, 0.12)',
+    iconColor: '#6d28d9',
     description:
       'Helping students and families fund domestic degrees, overseas universities, and skill programs.',
     loans: [
@@ -285,8 +273,8 @@ export const LOAN_CATEGORIES = [
     title: '8. Government & Special Scheme Loans',
     shortTitle: 'Govt. Schemes',
     group: 'Specialised Finance',
-    accent: 'rgba(20, 184, 166, 0.2)',
-    iconColor: '#2dd4bf',
+    accent: 'rgba(13, 148, 136, 0.12)',
+    iconColor: '#0f766e',
     description:
       'Guidance on eligible government-backed business, street-vendor, entrepreneur, and agri schemes.',
     loans: [
@@ -304,8 +292,8 @@ export const LOAN_CATEGORIES = [
     title: '9. Specialised Financial Loans',
     shortTitle: 'Specialised Loans',
     group: 'Specialised Finance',
-    accent: 'rgba(244, 63, 94, 0.2)',
-    iconColor: '#fb7185',
+    accent: 'rgba(180, 83, 9, 0.12)',
+    iconColor: '#b45309',
     description:
       'Specialized restructuring, single-EMI consolidation, project finance, and institutional sector loans.',
     loans: [
@@ -334,14 +322,14 @@ export const LOAN_CATALOGUE_DISCLAIMER =
 
 export const DIRECTORS = [
   {
-    name: 'Gupteswara Prasad',
-    role: 'Managing Director',
-    bio: 'Guiding customers with clear loan advice and dependable support.',
-  },
-  {
-    name: 'Rajeshwara Rao',
+    name: 'Rajeswara Rao Varanasi',
     role: 'Managing Director',
     bio: 'Focused on honest service and helping people reach their financial goals.',
+  },
+  {
+    name: 'Gupteswara Prasad Singumahanti',
+    role: 'Managing Director',
+    bio: 'Guiding customers with clear loan advice and dependable support.',
   },
 ];
 
@@ -350,7 +338,7 @@ export const JOB_OPENINGS = [
     id: 'loan-relationship-executive',
     title: 'Loan Relationship Executive',
     department: 'Retail & Business Lending',
-    location: 'Hyderabad (Manikonda) & Field',
+    location: 'Andhra Pradesh & Telangana (Head Office: Hyderabad)',
     employmentType: 'Full-Time',
     experience: '1–3 Years',
     description:
@@ -366,7 +354,7 @@ export const JOB_OPENINGS = [
     id: 'business-loan-specialist',
     title: 'Business & MSME Loan Specialist',
     department: 'Business & Corporate Finance',
-    location: 'Hyderabad / Pan-India Desk',
+    location: 'Andhra Pradesh & Telangana',
     employmentType: 'Full-Time',
     experience: '2–5 Years',
     description:
@@ -382,7 +370,7 @@ export const JOB_OPENINGS = [
     id: 'operations-documentation-coordinator',
     title: 'Loan Operations & Documentation Coordinator',
     department: 'Operations & Credit Support',
-    location: 'Manikonda, Hyderabad',
+    location: 'Hyderabad, Telangana & Andhra Pradesh',
     employmentType: 'Full-Time',
     experience: '1–3 Years',
     description:
@@ -398,7 +386,7 @@ export const JOB_OPENINGS = [
     id: 'customer-support-tele-advisor',
     title: 'Customer Support & Tele-Advisory Executive',
     department: 'Client Advisory Desk',
-    location: 'Manikonda, Hyderabad',
+    location: 'Hyderabad, Telangana & Andhra Pradesh',
     employmentType: 'Full-Time',
     experience: '0–2 Years',
     description:

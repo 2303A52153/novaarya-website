@@ -6,16 +6,24 @@ export default function ProtectedEmployeeRoute({ children }) {
 
   useEffect(() => {
     let active = true;
-    fetch('/api/auth/me', { credentials: 'include' })
+    const controller = new AbortController();
+    const timeoutId = window.setTimeout(() => controller.abort(), 8000);
+
+    fetch('/api/auth/me', { credentials: 'include', signal: controller.signal })
       .then((res) => {
         if (!active) return;
         setStatus(res.ok ? 'authorized' : 'unauthorized');
       })
       .catch(() => {
         if (active) setStatus('unauthorized');
+      })
+      .finally(() => {
+        window.clearTimeout(timeoutId);
       });
     return () => {
       active = false;
+      window.clearTimeout(timeoutId);
+      controller.abort();
     };
   }, []);
 

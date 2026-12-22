@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { COMPANY_INFO, LOAN_CATEGORIES } from '../data/siteData';
 import { ArrowRightIcon, CheckCircleIcon, MailIcon, PhoneIcon } from './Icons';
+import { parseJsonResponse } from '../utils/api';
 import './LoanEnquiry.css';
 
 const INITIAL_ERRORS = {};
@@ -126,7 +127,7 @@ export default function LoanEnquiry({ selectedService, onServiceChange }) {
         }),
       });
 
-      const payload = await response.json();
+      const payload = await parseJsonResponse(response, 'Could not submit your loan enquiry.');
       if (!response.ok) {
         throw new Error(payload.error || 'Could not submit your loan enquiry.');
       }

@@ -6,24 +6,29 @@ import {
   buildSessionCookie,
   clearSessionCookie,
   createSessionToken,
+  getSessionSecret,
   parseCookies,
   SESSION_COOKIE_NAME,
-  verifyPassword,
   verifySessionToken,
 } from './auth.mjs';
+import { createOtpChallenge, sendOtpEmail, verifyOtpChallenge } from './otp.mjs';
+import { createPayrollStore } from './payrollStore.mjs';
+import { handlePayrollApi } from './payrollRoutes.mjs';
+import { LOGIN_TYPES } from './shared.mjs';
 import {
   ALLOWED_STATUSES,
   computeDashboardStats,
   createJobApplication,
   createLoanApplication,
   DIRECTORS_TEXT_ONLY,
-  findEmployeeByIdentifier,
   JOB_OPENINGS,
   readDb,
   resolveSafeResumePath,
   saveResumeFile,
   updateLoanApplicationStatus,
 } from './store.mjs';
+
+const payrollStore = createPayrollStore('local');
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const DIST_DIR = path.resolve(__dirname, '..', 'dist');
@@ -159,28 +164,35 @@ const server = http.createServer(async (req, res) => {
       return;
     }
 
-    // Employee Login
+    // Employee / Partner / Super Admin Login
     if (method === 'POST' && pathname === '/api/auth/login') {
       const body = await readJsonBody(req);
       const identifier = String(body.identifier || '').trim();
       const password = String(body.password || '');
+      const requestedType = String(body.loginType || 'employee').trim().toLowerCase();
+
+      if (!Object.prototype.hasOwnProperty.call(LOGIN_TYPES, requestedType)) {
+        sendJson(res, 400, { error: 'Invalid login type selected.' });
+        return;
+      }
 
       if (!identifier || !password) {
-        sendJson(res, 400, { error: 'Employee ID / email and password are required.' });
+        sendJson(res, 400, { error: 'ID / email and password are required.' });
         return;
       }
 
-      const employee = findEmployeeByIdentifier(identifier);
-      const validPassword =
-        employee &&
-        (verifyPassword(password, employee.passwordHash) ||
-          verifyPassword(password.trim(), employee.passwordHash));
-      if (!employee || !validPassword) {
-        sendJson(res, 401, { error: 'Invalid employee credentials.' });
+      const authResult = await payrollStore.authenticateCredentials({
+        identifier,
+        password,
+        loginType: requestedType,
+      });
+      if (authResult.error) {
+        sendJson(res, authResult.status || 401, { error: authResult.error });
         return;
       }
 
-      const token = createSessionToken(employee);
+      const employee = authResult.employee;
+      const token = createSessionToken(employee, requestedType);
       const cookie = buildSessionCookie(token, isHttpsRequest(req));
       sendJson(
         res,
@@ -188,9 +200,113 @@ const server = http.createServer(async (req, res) => {
         {
           employee: {
             employeeId: employee.employeeId,
-            name: employee.name,
-            role: employee.role,
+            name: employee.fullName || employee.name,
+            role: employee.designation || employee.role,
+            roleType: employee.roleType || 'employee',
             email: employee.email,
+            loginType: requestedType,
+          },
+        },
+        { 'Set-Cookie': cookie }
+      );
+      return;
+    }
+
+    // Employee / Partner / Super Admin Email OTP (via Resend)
+    if (method === 'POST' && pathname === '/api/auth/otp/send') {
+      const body = await readJsonBody(req);
+      const email = String(body.email || '').trim();
+      const requestedType = String(body.loginType || 'employee').trim().toLowerCase();
+
+      if (!Object.prototype.hasOwnProperty.call(LOGIN_TYPES, requestedType)) {
+        sendJson(res, 400, { error: 'Invalid login type selected.' });
+        return;
+      }
+
+      const lookup = await payrollStore.findAccountForOtp({ email, loginType: requestedType });
+      if (lookup.error) {
+        sendJson(res, lookup.status || 403, { error: lookup.error });
+        return;
+      }
+
+      const { otpCode, challengeToken, expiresInMinutes } = createOtpChallenge({
+        employee: lookup.account,
+        email,
+        loginType: requestedType,
+        secret: getSessionSecret(),
+      });
+
+      const sendResult = await sendOtpEmail({
+        toEmail: lookup.account.email || email,
+        otpCode,
+        portalLabel: LOGIN_TYPES[requestedType],
+        accountName: lookup.account.fullName || lookup.account.name,
+      });
+
+      if (!sendResult.ok) {
+        sendJson(res, sendResult.status || 502, { error: sendResult.error });
+        return;
+      }
+
+      sendJson(res, 200, {
+        challengeToken,
+        email: lookup.account.email || email.toLowerCase(),
+        expiresInMinutes,
+        message: `A 6-digit verification code has been sent to ${lookup.account.email || email}.`,
+      });
+      return;
+    }
+
+    if (method === 'POST' && pathname === '/api/auth/otp/verify') {
+      const body = await readJsonBody(req);
+      const challengeToken = String(body.challengeToken || '');
+      const otpCode = String(body.otpCode || '');
+      const requestedType = String(body.loginType || 'employee').trim().toLowerCase();
+
+      if (!Object.prototype.hasOwnProperty.call(LOGIN_TYPES, requestedType)) {
+        sendJson(res, 400, { error: 'Invalid login type selected.' });
+        return;
+      }
+
+      const verified = verifyOtpChallenge({
+        challengeToken,
+        otpCode,
+        loginType: requestedType,
+        secret: getSessionSecret(),
+      });
+      if (verified.error) {
+        sendJson(res, 401, { error: verified.error });
+        return;
+      }
+
+      const lookup = await payrollStore.findAccountForOtp({
+        email: verified.payload.email,
+        loginType: requestedType,
+      });
+      if (lookup.error) {
+        sendJson(res, lookup.status || 403, { error: lookup.error });
+        return;
+      }
+
+      const employee = await payrollStore.recordOtpLogin({
+        email: verified.payload.email,
+        employeeId: verified.payload.employeeId || lookup.account.employeeId,
+        loginType: requestedType,
+      });
+
+      const token = createSessionToken(employee, requestedType);
+      const cookie = buildSessionCookie(token, isHttpsRequest(req));
+      sendJson(
+        res,
+        200,
+        {
+          employee: {
+            employeeId: employee.employeeId,
+            name: employee.fullName || employee.name,
+            role: employee.designation || employee.role,
+            roleType: employee.roleType || 'employee',
+            email: employee.email,
+            loginType: requestedType,
           },
         },
         { 'Set-Cookie': cookie }
@@ -217,7 +333,9 @@ const server = http.createServer(async (req, res) => {
           employeeId: employee.employeeId,
           name: employee.name,
           role: employee.role,
+          roleType: employee.roleType || (employee.loginType === 'admin' ? 'superadmin' : 'employee'),
           email: employee.email,
+          loginType: employee.loginType || 'employee',
         },
       });
       return;
@@ -330,6 +448,7 @@ const server = http.createServer(async (req, res) => {
           name: employee.name,
           role: employee.role,
           email: employee.email,
+          loginType: employee.loginType || 'employee',
         },
         directors: DIRECTORS_TEXT_ONLY,
         stats,
@@ -385,6 +504,24 @@ const server = http.createServer(async (req, res) => {
         'Content-Disposition': `attachment; filename="${path.basename(fullPath)}"`,
       });
       fs.createReadStream(fullPath).pipe(res);
+      return;
+    }
+
+    const payrollRes = await handlePayrollApi({
+      method,
+      pathname,
+      searchParams: urlObj.searchParams,
+      readJsonBody: () => readJsonBody(req),
+      employee: getAuthenticatedEmployee(req),
+      store: payrollStore,
+    });
+    if (payrollRes) {
+      if (payrollRes.binary) {
+        res.writeHead(payrollRes.status, payrollRes.headers);
+        res.end(payrollRes.binary);
+        return;
+      }
+      sendJson(res, payrollRes.status, payrollRes.json);
       return;
     }
 

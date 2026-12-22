@@ -1,8 +1,8 @@
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
-import CursorEffects from './components/CursorEffects';
 import Footer from './components/Footer';
 import Header from './components/Header';
 import ProtectedEmployeeRoute from './components/ProtectedEmployeeRoute';
+import ScrollRevealObserver from './components/ScrollRevealObserver';
 import ScrollToTop from './components/ScrollToTop';
 import Welcome3DOverlay from './components/Welcome3DOverlay';
 import AboutPage from './pages/AboutPage';
@@ -19,8 +19,8 @@ export default function App() {
   return (
     <BrowserRouter>
       <ScrollToTop />
+      <ScrollRevealObserver />
       <Welcome3DOverlay />
-      <CursorEffects />
       <div className="app-shell">
         <Header />
         <main>
@@ -32,6 +32,8 @@ export default function App() {
             <Route path="/apply" element={<ApplyPage />} />
             <Route path="/contact" element={<ContactPage />} />
             <Route path="/employee-login" element={<EmployeeLoginPage />} />
+            <Route path="/partner-login" element={<EmployeeLoginPage defaultType="partner" />} />
+            <Route path="/admin-login" element={<EmployeeLoginPage defaultType="admin" />} />
             <Route
               path="/employee-dashboard"
               element={

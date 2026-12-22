@@ -13,7 +13,7 @@ export default function RegionalCoverage() {
               Serving All Pan India
             </h2>
             <p className="section-subtitle section-subtitle--light">
-              Headquartered in Manikonda, Hyderabad — supporting loan enquiries across India.
+              Head Office is in Hyderabad, Telangana — supporting loan enquiries across India.
             </p>
           </div>
 
@@ -23,7 +23,7 @@ export default function RegionalCoverage() {
             </div>
             <div>
               <span className="coverage-hq-badge__label">Head Office</span>
-              <strong className="coverage-hq-badge__city">Manikonda, Hyderabad</strong>
+              <strong className="coverage-hq-badge__city">Hyderabad, Telangana</strong>
             </div>
           </div>
         </div>

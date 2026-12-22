@@ -11,17 +11,21 @@
 }
 
 .wallpaper-carousel {
-  --cx: 0;
-  --cy: 0;
   position: relative;
   min-height: 470px;
   border-radius: var(--radius-xl);
   overflow: hidden;
-  border: 1px solid var(--border-medium);
+  border: 1px solid rgba(8, 32, 62, 0.14);
   box-shadow: var(--shadow-lg);
   display: flex;
   align-items: center;
-  background-color: var(--bg-card);
+  background-color: #08203e;
+  transition: border-color var(--transition-base), box-shadow var(--transition-base);
+}
+
+.wallpaper-carousel:hover {
+  border-color: rgba(245, 158, 11, 0.4);
+  box-shadow: 0 24px 54px rgba(8, 32, 62, 0.18);
 }
 
 .wallpaper-carousel__media {
@@ -33,20 +37,22 @@
 
 .wallpaper-carousel__bg {
   position: absolute;
-  inset: -16px;
-  width: calc(100% + 32px);
-  height: calc(100% + 32px);
+  inset: 0;
+  width: 100%;
+  height: 100%;
   object-fit: cover;
+  object-position: center center;
   opacity: 0;
-  transform: scale(1.06) translate3d(calc(var(--cx) * -12px), calc(var(--cy) * -10px), 0);
+  filter: contrast(1.06) saturate(1.14) brightness(1.03);
+  transform: scale(1.02);
   transition:
     opacity 650ms ease,
     transform 650ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .wallpaper-carousel__bg--active {
-  opacity: 0.72;
-  transform: scale(1.03) translate3d(calc(var(--cx) * -12px), calc(var(--cy) * -10px), 0);
+  opacity: 1;
+  transform: scale(1);
 }
 
 .wallpaper-carousel__overlay {
@@ -54,9 +60,10 @@
   inset: 0;
   background: linear-gradient(
     95deg,
-    rgba(6, 9, 19, 0.96) 0%,
-    rgba(10, 16, 30, 0.86) 52%,
-    rgba(10, 16, 30, 0.45) 100%
+    rgba(8, 32, 62, 0.9) 0%,
+    rgba(8, 32, 62, 0.72) 40%,
+    rgba(8, 32, 62, 0.14) 68%,
+    rgba(8, 32, 62, 0) 100%
   );
 }
 
@@ -64,7 +71,7 @@
   position: relative;
   z-index: 2;
   max-width: 640px;
-  padding: 52px 54px;
+  padding: 52px 54px 72px;
   animation: fadeUp 460ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
@@ -74,9 +81,9 @@
   gap: 8px;
   padding: 7px 14px;
   border-radius: 999px;
-  background-color: rgba(19, 28, 51, 0.86);
-  border: 1px solid var(--border-gold);
-  color: var(--gold-200);
+  background-color: rgba(8, 32, 62, 0.85);
+  border: 1px solid rgba(245, 158, 11, 0.65);
+  color: #fde68a;
   font-family: var(--font-heading);
   font-size: 0.78rem;
   font-weight: 700;
@@ -86,7 +93,7 @@
 }
 
 .wallpaper-carousel__badge svg {
-  color: var(--gold-400);
+  color: #f59e0b;
 }
 
 .wallpaper-carousel__title {
@@ -98,7 +105,7 @@
 
 .wallpaper-carousel__summary {
   font-size: 1.05rem;
-  color: var(--silver-200);
+  color: #e2e8f0;
   line-height: 1.65;
   margin-bottom: 22px;
 }
@@ -130,37 +137,45 @@
   gap: 14px;
 }
 
-.wallpaper-carousel__controls {
+.wallpaper-carousel__dots {
   position: absolute;
-  right: 26px;
-  bottom: 26px;
+  left: 50%;
+  bottom: 22px;
+  transform: translateX(-50%);
   z-index: 3;
-  display: flex;
-  gap: 10px;
-}
-
-.carousel-arrow-btn {
   display: inline-flex;
   align-items: center;
-  justify-content: center;
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
-  border: 1px solid rgba(255, 255, 255, 0.25);
-  background-color: rgba(10, 16, 30, 0.78);
+  gap: 10px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background-color: rgba(8, 32, 62, 0.56);
   backdrop-filter: blur(8px);
-  color: var(--white);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.carousel-dot {
+  width: 10px;
+  height: 10px;
+  padding: 0;
+  border-radius: 999px;
+  border: none;
+  background-color: rgba(255, 255, 255, 0.48);
   cursor: pointer;
   transition:
+    width var(--transition-base),
     background-color var(--transition-fast),
-    border-color var(--transition-fast),
     transform var(--transition-fast);
 }
 
-.carousel-arrow-btn:hover {
-  background-color: var(--royal-600);
-  border-color: var(--gold-400);
-  transform: scale(1.06);
+.carousel-dot:hover {
+  background-color: rgba(255, 255, 255, 0.85);
+  transform: scale(1.1);
+}
+
+.carousel-dot--active {
+  width: 28px;
+  background: linear-gradient(90deg, #f59e0b 0%, #fbbf24 100%);
+  box-shadow: 0 0 12px rgba(245, 158, 11, 0.55);
 }
 
 .carousel-tabs {
@@ -178,8 +193,8 @@
   padding: 10px 16px;
   border-radius: 999px;
   border: 1px solid var(--border-subtle);
-  background-color: var(--bg-card);
-  color: var(--text-muted);
+  background-color: #ffffff;
+  color: var(--text-body);
   font-family: var(--font-heading);
   font-size: 0.85rem;
   font-weight: 600;
@@ -192,19 +207,20 @@
 }
 
 .carousel-tab-pill:hover {
-  color: var(--white);
-  border-color: var(--border-glow);
+  color: var(--navy-900);
+  border-color: var(--royal-600);
   transform: translateY(-1px);
 }
 
 .carousel-tab-pill--active {
-  background: linear-gradient(135deg, rgba(37, 99, 235, 0.28), rgba(226, 232, 240, 0.16));
-  border-color: var(--gold-400);
-  color: var(--white);
+  background: linear-gradient(135deg, #08203e 0%, #005bb5 100%);
+  border-color: transparent;
+  color: #ffffff;
+  box-shadow: var(--shadow-blue);
 }
 
 .carousel-tab-pill--active svg {
-  color: var(--gold-400);
+  color: #fbbf24;
 }
 
 @media (max-width: 900px) {
@@ -220,9 +236,9 @@
   .wallpaper-carousel__overlay {
     background: linear-gradient(
       180deg,
-      rgba(6, 9, 19, 0.72) 0%,
-      rgba(6, 9, 19, 0.94) 55%,
-      rgba(6, 9, 19, 0.98) 100%
+      rgba(8, 32, 62, 0.36) 0%,
+      rgba(8, 32, 62, 0.82) 52%,
+      rgba(8, 32, 62, 0.94) 100%
     );
   }
 

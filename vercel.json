@@ -1,0 +1,17 @@
+{
+  "functions": {
+    "api/index.mjs": {
+      "includeFiles": "public/assets/novaarya-logo-hires.png"
+    }
+  },
+  "rewrites": [
+    {
+      "source": "/api/(.*)",
+      "destination": "/api/index?route=$1"
+    },
+    {
+      "source": "/((?!api/).*)",
+      "destination": "/index.html"
+    }
+  ]
+}

@@ -10,7 +10,7 @@ const SECRET_FILE = path.join(DATA_DIR, '.session-secret');
 export const SESSION_COOKIE_NAME = 'novaarya_emp_session';
 const SESSION_TTL_MS = 8 * 60 * 60 * 1000;
 
-function getSessionSecret() {
+export function getSessionSecret() {
   if (process.env.SESSION_SECRET && process.env.SESSION_SECRET.length >= 32) {
     return process.env.SESSION_SECRET;
   }
@@ -43,13 +43,15 @@ function signPayload(encodedPayload) {
   return crypto.createHmac('sha256', secret).update(encodedPayload).digest('base64url');
 }
 
-export function createSessionToken(employee) {
+export function createSessionToken(employee, loginType = 'employee') {
   const payload = {
     sub: employee.id,
     employeeId: employee.employeeId,
-    name: employee.name,
-    role: employee.role,
+    name: employee.fullName || employee.name,
+    role: employee.designation || employee.role,
+    roleType: employee.roleType || (loginType === 'admin' ? 'superadmin' : loginType),
     email: employee.email,
+    loginType,
     exp: Date.now() + SESSION_TTL_MS,
   };
   const encoded = Buffer.from(JSON.stringify(payload), 'utf8').toString('base64url');

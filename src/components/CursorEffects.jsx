@@ -54,16 +54,17 @@ export default function CursorEffects() {
       if (particles.length > 44) particles.shift();
       const angle = Math.random() * Math.PI * 2;
       const drift = 0.25 + Math.min(speed * 0.03, 1.1);
-      const isBrightSilver = isHovering || Math.random() > 0.45;
+      const isGold = isHovering || Math.random() > 0.42;
       particles.push({
-        x: x + (Math.random() - 0.5) * 8,
-        y: y + (Math.random() - 0.5) * 8,
+        x: x + (Math.random() - 0.5) * 10,
+        y: y + (Math.random() - 0.5) * 10,
         vx: Math.cos(angle) * drift,
-        vy: Math.sin(angle) * drift - 0.15,
-        radius: 1.2 + Math.random() * 1.6,
-        alpha: 0.65,
-        decay: 0.022 + Math.random() * 0.015,
-        color: isBrightSilver ? '203, 213, 225' : '148, 163, 184',
+        vy: Math.sin(angle) * drift - 0.22,
+        radius: 1.5 + Math.random() * 2.1,
+        alpha: 0.78,
+        decay: 0.02 + Math.random() * 0.014,
+        sparkle: Math.random() > 0.45,
+        color: isGold ? '245, 158, 11' : '0, 91, 181',
       });
     };
 
@@ -116,7 +117,7 @@ export default function CursorEffects() {
     const render = () => {
       ctx.clearRect(0, 0, width, height);
 
-      // Subtle metallic silver cursor aura (without light blue wash over buttons)
+      // Subtle blue-gold cursor aura when moving over page background
       if (pointerActive && !isHovering) {
         const auraRadius = 85;
         const grad = ctx.createRadialGradient(
@@ -127,8 +128,8 @@ export default function CursorEffects() {
           pointerY,
           auraRadius
         );
-        grad.addColorStop(0, 'rgba(184, 197, 214, 0.12)');
-        grad.addColorStop(0.5, 'rgba(148, 163, 184, 0.05)');
+        grad.addColorStop(0, 'rgba(0, 91, 181, 0.09)');
+        grad.addColorStop(0.5, 'rgba(224, 142, 0, 0.04)');
         grad.addColorStop(1, 'rgba(0, 0, 0, 0)');
         ctx.fillStyle = grad;
         ctx.beginPath();
@@ -136,7 +137,7 @@ export default function CursorEffects() {
         ctx.fill();
       }
 
-      // Smooth tapering silver comet ribbon
+      // Smooth tapering royal-blue & gold comet ribbon
       for (let i = trail.length - 1; i >= 0; i -= 1) {
         trail[i].life -= 0.055;
         if (trail[i].life <= 0) {
@@ -149,11 +150,11 @@ export default function CursorEffects() {
           const prev = trail[i - 1];
           const curr = trail[i];
           const progress = i / trail.length;
-          const alpha = Math.max(0, curr.life * progress * 0.48);
+          const alpha = Math.max(0, curr.life * progress * 0.45);
           ctx.strokeStyle = curr.hover
-            ? `rgba(203, 213, 225, ${alpha})`
-            : `rgba(184, 197, 214, ${alpha})`;
-          ctx.lineWidth = Math.max(1, progress * 3.8);
+            ? `rgba(224, 142, 0, ${alpha})`
+            : `rgba(0, 91, 181, ${alpha})`;
+          ctx.lineWidth = Math.max(1, progress * 3.6);
           ctx.lineCap = 'round';
           ctx.beginPath();
           ctx.moveTo(prev.x, prev.y);
@@ -162,7 +163,7 @@ export default function CursorEffects() {
         }
       }
 
-      // Silver micro-sparkles
+      // Blue & gold micro-sparkles + 4-point diamond stars
       for (let i = particles.length - 1; i >= 0; i -= 1) {
         const p = particles[i];
         p.x += p.vx;
@@ -173,12 +174,23 @@ export default function CursorEffects() {
           continue;
         }
         ctx.fillStyle = `rgba(${p.color}, ${p.alpha})`;
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
-        ctx.fill();
+        if (p.sparkle) {
+          const s = p.radius * 1.9;
+          ctx.beginPath();
+          ctx.moveTo(p.x, p.y - s);
+          ctx.quadraticCurveTo(p.x, p.y, p.x + s, p.y);
+          ctx.quadraticCurveTo(p.x, p.y, p.x, p.y + s);
+          ctx.quadraticCurveTo(p.x, p.y, p.x - s, p.y);
+          ctx.quadraticCurveTo(p.x, p.y, p.x, p.y - s);
+          ctx.fill();
+        } else {
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+          ctx.fill();
+        }
       }
 
-      // Silver click ripple pulse
+      // Click ripple pulse
       for (let i = ripples.length - 1; i >= 0; i -= 1) {
         const r = ripples[i];
         r.radius += (r.maxRadius - r.radius) * 0.16;
@@ -187,7 +199,7 @@ export default function CursorEffects() {
           ripples.splice(i, 1);
           continue;
         }
-        ctx.strokeStyle = `rgba(203, 213, 225, ${r.alpha})`;
+        ctx.strokeStyle = `rgba(224, 142, 0, ${r.alpha})`;
         ctx.lineWidth = 1.5;
         ctx.beginPath();
         ctx.arc(r.x, r.y, r.radius, 0, Math.PI * 2);

@@ -1,6 +1,5 @@
 import { COMPANY_INFO } from '../data/siteData';
-import { handleCardPointerMove } from '../utils/cardSpotlight';
-import { ArrowRightIcon, MailIcon, MapPinIcon, PhoneIcon } from './Icons';
+import { ArrowRightIcon, MailIcon, MapPinIcon, PhoneIcon, WhatsAppIcon } from './Icons';
 import './ContactSection.css';
 
 export default function ContactSection() {
@@ -11,12 +10,12 @@ export default function ContactSection() {
           <span className="section-eyebrow">Reach Us</span>
           <h2 className="section-title">Contact Novaarya Capital</h2>
           <p className="section-subtitle">
-            Friendly loan help by phone, email, or in person.
+            Friendly loan help by phone, WhatsApp, email, or in person.
           </p>
         </div>
 
         <div className="contact-cards-grid">
-          <article className="contact-card spotlight-card" onPointerMove={handleCardPointerMove}>
+          <article className="contact-card spotlight-card">
             <div className="contact-card__icon">
               <PhoneIcon size={22} />
             </div>
@@ -35,7 +34,37 @@ export default function ContactSection() {
             </a>
           </article>
 
-          <article className="contact-card spotlight-card" onPointerMove={handleCardPointerMove}>
+          <article className="contact-card spotlight-card">
+            <div className="contact-card__icon contact-card__icon--whatsapp">
+              <WhatsAppIcon size={22} />
+            </div>
+            <h3 className="contact-card__title">WhatsApp</h3>
+            <p className="contact-card__subtitle">Message us on WhatsApp</p>
+            <div className="contact-card__phones">
+              {COMPANY_INFO.phones.map((item) => (
+                <a
+                  key={`wa-${item.number}`}
+                  href={item.whatsappHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="contact-card__value"
+                >
+                  +91 {item.number}
+                </a>
+              ))}
+            </div>
+            <a
+              href={COMPANY_INFO.whatsappHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="contact-card__action contact-card__action--whatsapp"
+            >
+              <span>Chat on WhatsApp</span>
+              <ArrowRightIcon size={15} />
+            </a>
+          </article>
+
+          <article className="contact-card spotlight-card">
             <div className="contact-card__icon">
               <MailIcon size={22} />
             </div>
@@ -50,7 +79,7 @@ export default function ContactSection() {
             </a>
           </article>
 
-          <article className="contact-card spotlight-card" onPointerMove={handleCardPointerMove}>
+          <article className="contact-card spotlight-card">
             <div className="contact-card__icon">
               <MapPinIcon size={22} />
             </div>

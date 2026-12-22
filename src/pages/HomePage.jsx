@@ -6,7 +6,6 @@ import {
   ShieldCheckIcon,
 } from '../components/Icons';
 import LoanCarousel from '../components/LoanCarousel';
-import { handleCardPointerMove } from '../utils/cardSpotlight';
 import './HomePage.css';
 
 export default function HomePage() {
@@ -20,10 +19,7 @@ export default function HomePage() {
       {/* Short Preview: About Us & Pan-India Coverage */}
       <section className="section">
         <div className="container home-info-grid">
-          <article
-            className="home-info-card spotlight-card"
-            onPointerMove={handleCardPointerMove}
-          >
+          <article className="home-info-card spotlight-card">
             <div className="home-info-card__icon">
               <ShieldCheckIcon size={22} />
             </div>
@@ -38,10 +34,7 @@ export default function HomePage() {
             </Link>
           </article>
 
-          <article
-            className="home-info-card home-info-card--accent spotlight-card"
-            onPointerMove={handleCardPointerMove}
-          >
+          <article className="home-info-card home-info-card--accent spotlight-card">
             <div className="home-info-card__icon home-info-card__icon--gold">
               <MapPinIcon size={22} />
             </div>
